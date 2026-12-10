@@ -41,9 +41,12 @@ export const metadata: Metadata = {
   creator: "Phan Nguyễn Anh Khoa",
   robots: { index: true, follow: true },
   icons: {
-    icon: "/images/logo.png",
+    icon: [
+      { url: "/images/logo.svg", type: "image/svg+xml" },
+      { url: "/images/logo.png", type: "image/png", sizes: "512x512" },
+    ],
     shortcut: "/images/logo.png",
-    apple: "/images/logo.png",
+    apple: "/images/apple-touch-icon.png",
   },
 };
 
