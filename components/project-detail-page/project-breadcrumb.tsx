@@ -6,28 +6,21 @@ type ProjectBreadcrumbProps = {
 
 export function ProjectBreadcrumb({ title }: ProjectBreadcrumbProps) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-10 text-sm text-white/50">
-      <ol className="flex flex-wrap items-center gap-2">
+    <nav aria-label="Breadcrumb" className="text-sm text-mist">
+      <ol className="m-0 flex list-none flex-wrap items-center gap-2.5 p-0">
         <li>
           <Link href="/" className="transition-colors hover:text-white">
             Home
           </Link>
         </li>
-
         <li aria-hidden="true">/</li>
-
         <li>
-          <Link
-            href="/#projects"
-            className="transition-colors hover:text-white"
-          >
+          <Link href="/#projects" className="transition-colors hover:text-white">
             Projects
           </Link>
         </li>
-
         <li aria-hidden="true">/</li>
-
-        <li aria-current="page" className="max-w-60 truncate text-white/80">
+        <li aria-current="page" className="max-w-60 truncate font-semibold text-gold">
           {title}
         </li>
       </ol>

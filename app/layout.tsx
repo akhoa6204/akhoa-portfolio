@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Be_Vietnam_Pro, Phudu } from "next/font/google";
 import "./globals.css";
 import { InitialLoader } from "@/components/ui/initial-loader";
 import { Header } from "@/components/home-page/header";
@@ -9,13 +9,15 @@ import { Profile } from "@/types/portfolio";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/react";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const phudu = Phudu({
+  variable: "--font-phudu",
+  subsets: ["latin", "vietnamese"],
+  weight: ["600", "700", "800", "900"],
 });
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const beVietnam = Be_Vietnam_Pro({
+  variable: "--font-be-vietnam",
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
 });
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -39,16 +41,19 @@ export const metadata: Metadata = {
   creator: "Phan Nguyễn Anh Khoa",
   robots: { index: true, follow: true },
   icons: {
-    icon: "/images/logo.png",
+    icon: [
+      { url: "/images/logo.svg", type: "image/svg+xml" },
+      { url: "/images/logo.png", type: "image/png", sizes: "512x512" },
+    ],
     shortcut: "/images/logo.png",
-    apple: "/images/logo.png",
+    apple: "/images/apple-touch-icon.png",
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#07070a",
+  themeColor: "#0b2540",
 };
 
 export default async function RootLayout({
@@ -58,12 +63,12 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${phudu.variable} ${beVietnam.variable} antialiased`}
       >
         <Header profile={profile} />
         <InitialLoader />
         {children}
-        <Footer name={profile.name} />
+        <Footer profile={profile} />
         <SpeedInsights />
         <Analytics />
       </body>

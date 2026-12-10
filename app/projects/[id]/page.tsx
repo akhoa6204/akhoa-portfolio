@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { getBranchItem } from "@/lib/portfolio-data";
+import { getBranchData, getBranchItem } from "@/lib/portfolio-data";
+import { withLocalMedia } from "@/lib/project-media";
 import type { Project } from "@/types/portfolio";
 
-import { ProjectBreadcrumb } from "../../../components/project-detail-page/project-breadcrumb";
 import { ProjectChallenges } from "../../../components/project-detail-page/project-challenges";
 import { ProjectFeatures } from "../../../components/project-detail-page/project-features";
 import { ProjectGallery } from "../../../components/project-detail-page/project-gallery";
 import { ProjectHero } from "../../../components/project-detail-page/project-hero";
 import { ProjectJsonLd } from "../../../components/project-detail-page/project-json-ld";
+import { ProjectNext } from "../../../components/project-detail-page/project-next";
 import { ProjectOverview } from "../../../components/project-detail-page/project-overview";
 import { ProjectSidebar } from "../../../components/project-detail-page/project-sidebar";
 
@@ -24,7 +25,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 async function getProject(id: string): Promise<Project | null> {
   const project = await getBranchItem("projects", "id", id);
 
-  return project as Project | null;
+  return project ? withLocalMedia(project as Project) : null;
 }
 
 export async function generateMetadata({
@@ -100,14 +101,35 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
+  const allProjects = (await getBranchData<Project[]>("projects"))
+    .filter((item) => item && item.visible !== false)
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  const position = allProjects.findIndex((item) => item.id === project.id);
+  const nextProject =
+    allProjects.length > 1
+      ? allProjects[(position + 1) % allProjects.length]
+      : undefined;
+
   return (
-    <main className="min-h-screen bg-[#07070a] text-white">
+    <main className="min-h-screen bg-navy-800 text-white">
       <ProjectJsonLd project={project} siteUrl={siteUrl} />
 
-      <article className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10">
-        <ProjectBreadcrumb title={project.title} />
+      <article>
+        <ProjectHero project={project} stallNumber={position + 1} />
 
-        <ProjectHero project={project} />
+        <div className="bg-cream text-navy-800">
+          <div className="mx-auto grid max-w-7xl items-start gap-18 px-5 py-22 lg:grid-cols-[minmax(0,1fr)_360px] lg:px-14">
+            <ProjectOverview
+              description={project.description}
+              overview={project.overview}
+            />
+            <ProjectSidebar project={project} />
+          </div>
+        </div>
+
+        <ProjectFeatures features={project.features} />
+
+        <ProjectChallenges challenges={project.challenges} />
 
         <ProjectGallery
           title={project.title}
@@ -115,20 +137,7 @@ export default async function ProjectDetailPage({
           gallery={project.gallery}
         />
 
-        <div className="mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
-          <div className="space-y-16">
-            <ProjectOverview
-              description={project.description}
-              overview={project.overview}
-            />
-
-            <ProjectFeatures features={project.features} />
-
-            <ProjectChallenges challenges={project.challenges} />
-          </div>
-
-          <ProjectSidebar project={project} />
-        </div>
+        <ProjectNext next={nextProject} />
       </article>
     </main>
   );

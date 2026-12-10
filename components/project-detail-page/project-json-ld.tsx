@@ -16,7 +16,9 @@ export function ProjectJsonLd({ project, siteUrl }: ProjectJsonLdProps) {
     headline: project.title,
     description: project.description,
     url: projectUrl,
-    image: project.imageUrl,
+    image: project.imageUrl?.startsWith("/")
+      ? `${siteUrl}${project.imageUrl}`
+      : project.imageUrl,
     applicationCategory: "WebApplication",
     applicationSubCategory: project.subtitle,
     operatingSystem: "Web",

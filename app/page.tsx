@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { Contact } from "@/components/home-page/contact";
-import { Footer } from "@/components/home-page/footer";
-import { Header } from "@/components/home-page/header";
 import { Hero } from "@/components/home-page/hero";
 import { Projects } from "@/components/home-page/projects";
 import { Skills } from "@/components/home-page/skills";
-import { TechnologyStrip } from "@/components/home-page/technology-strip";
 import { Career } from "@/components/home-page/career";
 import { getBranchData } from "@/lib/portfolio-data";
 import {
@@ -71,12 +68,9 @@ export default async function HomePage() {
         }}
       />
       <main className="relative overflow-hidden">
-        <div className="grid-bg pointer-events-none absolute inset-x-0 top-0 h-213" />
-        <div className="pointer-events-none absolute left-1/2 -top-70 h-140 w-140 -translate-x-1/2 rounded-full bg-indigo-500/20 blur-[120px]" />
         <Hero profile={profile} />
-        <TechnologyStrip technologies={technologies} />
-        <Career career={career} />
         <Projects projects={projects} />
+        <Career career={career} />
         <Skills skills={skills} />
         <Contact profile={profile} />
       </main>
