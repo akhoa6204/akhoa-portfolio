@@ -1,44 +1,56 @@
-import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { resumeUrl } from "@/components/home-page/header";
+import { DisplayHeading } from "@/components/ui/landmark";
 import type { Profile } from "@/types/portfolio";
 
 export function Contact({ profile }: { profile: Profile }) {
+  const links = [
+    { label: "GitHub", href: profile.socials.github },
+    { label: "LinkedIn", href: profile.socials.linkedin },
+    { label: "CV", href: resumeUrl },
+  ];
+
   return (
-    <section id="contact" className="mx-auto max-w-7xl px-5 pb-8 lg:px-8">
-      <div className="glow-card rounded-4xl border border-white/10 bg-linear-to-br from-indigo-500/20 via-violet-500/10 to-sky-500/10 p-8 sm:p-12">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-indigo-200">
-          Have a role or project in mind?
-        </p>
-        <h2 className="mt-6 max-w-4xl text-balance text-4xl font-semibold tracking-tighter text-white sm:text-6xl">
-          Let&apos;s build something useful together.
-        </h2>
-        <a
-          href={`mailto:${profile.email}`}
-          className="group mt-10 inline-flex items-center gap-3 break-all text-lg font-medium text-white sm:text-2xl"
-        >
-          {profile.email}
-          <ArrowUpRight className="h-6 w-6 shrink-0 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
-        </a>
-        <div className="mt-12 flex flex-col justify-between gap-5 border-t border-white/10 pt-6 text-sm text-zinc-400 sm:flex-row">
-          <p>
-            {profile.name} · {profile.role}
-          </p>
-          <div className="flex gap-5">
+    <section id="contact" aria-labelledby="contact-title" className="bg-navy-900">
+      <div aria-hidden="true" className="relative aspect-[1280/260] w-full">
+        <Image
+          src="/illustrations/my-khe-waves.svg"
+          alt=""
+          fill
+          unoptimized
+          className="object-cover object-bottom"
+        />
+      </div>
+      <div className="bg-sand text-navy-800">
+        <div className="mx-auto grid max-w-7xl items-end gap-12 px-5 pb-18 pt-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:px-14">
+          <div className="flex flex-col gap-4">
+            <DisplayHeading id="contact-title" className="text-5xl leading-[0.95] sm:text-[64px]">
+              Have a role or project in mind?
+            </DisplayHeading>
+            <p className="m-0 text-lg leading-normal text-[#33475e]">
+              Let&apos;s build something useful together.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3">
             <a
-              className="hover:text-white"
-              href={profile.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`mailto:${profile.email}`}
+              className="flex justify-between gap-4 break-all rounded-md bg-navy-800 px-5.5 py-4 text-[17px] font-semibold text-white transition-colors hover:bg-navy-700"
             >
-              GitHub
+              {profile.email} <span className="shrink-0 text-gold">Email</span>
             </a>
-            <a
-              className="hover:text-white"
-              href={profile.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn
-            </a>
+            <div className="flex gap-3">
+              {links.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 rounded-md border-[1.5px] border-navy-800 p-3.5 text-center font-semibold text-navy-800 transition-colors hover:bg-navy-800 hover:text-white"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
