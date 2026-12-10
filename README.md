@@ -1,49 +1,92 @@
-# Anh Khoa – Next.js Firebase Portfolio
+# Anh Khoa – Portfolio
 
-Portfolio built with Next.js App Router, TypeScript, Tailwind CSS v4, Firebase Admin SDK, Realtime Database, dynamic project detail pages, Framer Motion, Lucide React and React Icons.
+Personal portfolio of **Phan Nguyễn Anh Khoa**, a full-stack developer from Đà Nẵng.
+Live at **[anhkhoa.asia](https://www.anhkhoa.asia/)**.
 
-## Architecture
+![Hero: the golden Dragon Bridge over the Hàn River at night](docs/hero.png)
 
-- `app/page.tsx`: homepage Server Component, reads portfolio data and renders the main sections.
-- `app/projects/[id]/page.tsx`: dynamic project detail page with project-specific metadata, canonical URL, Open Graph data and structured data.
-- `app/layout.tsx`: root layout and shared site metadata configuration.
-- `app/loading.tsx`: route-level loading UI.
-- `app/robots.ts`: generates `robots.txt`.
-- `app/sitemap.ts`: generates sitemap entries for the homepage and visible project detail pages.
-- `components/home-page/*`: homepage sections such as Hero, Career, Projects, Skills, Technology Strip, Contact, Header and Footer.
-- `components/project-detail-page/*`: reusable sections for the project detail page, including breadcrumb, hero, gallery, overview, features, challenges, sidebar and JSON-LD.
-- `components/ui/*`: reusable interface components such as project cards, career rows, loaders, reveal animations and technology items.
-- `lib/firebase-admin.ts`: server-only Firebase Admin initialization.
-- `lib/portfolio-data.ts`: reads portfolio data and supports branch/item lookup for dynamic project pages, with local fallback data when Firebase is unavailable.
-- `firebase/portfolio.seed.json`: import-ready Firebase data containing profile, career, projects, project detail content, skills and technologies.
-- `types/portfolio.ts`: shared TypeScript types for profile, career, project details, features, challenges, gallery images, skills and technologies.
+## Design: a walk through Đà Nẵng
 
-## Why two icon libraries?
+Each section of the site is set at a Đà Nẵng landmark, drawn as flat illustrations in navy, gold and river blue.
 
-- **Lucide React**: consistent tree-shakable interface icons such as Mail, MapPin, ArrowUpRight and technology category icons.
-- **React Icons**: brand icons such as GitHub and LinkedIn. This avoids forcing brand logos into a general-purpose interface icon set.
+| Section | Landmark | Idea |
+| --- | --- | --- |
+| Hero | Cầu Rồng (Dragon Bridge) | The golden dragon arches over the Hàn River and breathes water at night. |
+| Projects | Chợ Hàn (Hàn Market) | Each project is a market stall with an awning, a sign and a stall number. |
+| Experience | Ngũ Hành Sơn (Marble Mountains) | Jobs are carved stone tablets climbing the mountain. |
+| Skills | Bà Nà Hills | Skill groups ride the cable cars up to the Golden Bridge. |
+| Contact | Biển Mỹ Khê (My Khe Beach) | Contact links sit beside the waves of the beach. |
+| Footer | Cầu sông Hàn (Han River Bridge) | The swing bridge closes the page. |
 
-## Setup
+The project detail page (`/projects/[id]`) continues the market theme: hero, overview with a sidebar, features, challenges, a screenshot gallery and a link to the next stall.
+
+## Tech stack
+
+- **Next.js 16** (App Router, Server Components, Turbopack) and **TypeScript**
+- **Tailwind CSS v4**: theme colors in `@theme`, fonts in `@theme inline`
+- **Fonts**: Phudu (display) and Be Vietnam Pro (body) via `next/font`, with Vietnamese subsets
+- **Firebase Realtime Database** through the **Firebase Admin SDK** (server only)
+- **Framer Motion** for reveal animations, **Lucide React** and **React Icons** for icons
+- **Vercel** hosting, Analytics and Speed Insights
+
+## Project structure
+
+```text
+app/
+  layout.tsx              Root layout, fonts, metadata, icons
+  page.tsx                Home page: Hero, Projects, Experience, Skills, Contact
+  projects/[id]/page.tsx  Project detail page with metadata and JSON-LD
+  loading.tsx             Route loading UI
+  robots.ts, sitemap.ts   SEO files
+components/
+  home-page/              Header, hero, projects, career, skills, contact, footer
+  project-detail-page/    Breadcrumb, hero, sidebar, overview, features, challenges, gallery, next project, JSON-LD
+  ui/                     Landmark pieces (awning, stall sign, river reflection), reveal, initial loader
+lib/
+  firebase-admin.ts       Server-only Firebase Admin setup
+  portfolio-data.ts       Reads /portfolio/* branches from Realtime Database
+  project-media.ts        Local screenshots used when a project has no images in Firebase
+public/
+  illustrations/          Landmark SVGs (Dragon Bridge, Chợ Hàn, Ngũ Hành Sơn, Bà Nà, Mỹ Khê, …)
+  images/                 Logo, favicon and project screenshots
+  resume/                 Downloadable CV
+types/portfolio.ts        Shared data types
+```
+
+## Getting started
 
 ```bash
 npm install
-cp .env.example .env.local
+cp .env.example .env.local   # fill in the values below
 npm run dev
 ```
 
-Open `[http://localhost:3000](https://anhkhoa-dev.vercel.app/)`.
+Open [http://localhost:3000](http://localhost:3000).
 
-The project works with fallback data before Firebase is configured.
+### Environment variables
 
-## Connect Firebase Realtime Database
+| Variable | Description |
+| --- | --- |
+| `FIREBASE_PROJECT_ID` | Firebase project id |
+| `FIREBASE_CLIENT_EMAIL` | Service account client email |
+| `FIREBASE_PRIVATE_KEY` | Service account private key (keep the `\n` line breaks) |
+| `FIREBASE_DATABASE_URL` | Realtime Database URL |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL, used for canonical links, sitemap and Open Graph |
 
-1. Firebase Console → Realtime Database → create the database in locked mode.
-2. In the Data tab, use the three-dot menu → **Import JSON**.
-3. Import `firebase/portfolio.seed.json` at the database root.
-4. Firebase Console → Project settings → Service accounts → Generate new private key.
-5. Copy the relevant values into `.env.local`.
+Never expose the private key through a `NEXT_PUBLIC_` variable.
 
-Keep these rules when access happens only through Firebase Admin on the Next.js server:
+## Content in Firebase
+
+All content lives under `/portfolio` in the Realtime Database:
+
+- `profile`: name, role, introduction, contact links
+- `career`: work experience
+- `projects`: project cards and detail content (features, challenges, gallery, links)
+- `skills`, `technologies`
+
+Edit the data in Firebase Console. Pages use `revalidate = 60`, so changes appear within about a minute without a redeploy.
+
+The site reads data only through the Admin SDK on the server, so the database rules can stay locked:
 
 ```json
 {
@@ -54,17 +97,19 @@ Keep these rules when access happens only through Firebase Admin on the Next.js 
 }
 ```
 
-The Admin SDK authenticates with a service account and is not blocked by client security rules. Never expose the private key through a `NEXT_PUBLIC_` variable.
+### Project images
 
-## Updating content
+A project's `imageUrl` and `gallery` in Firebase take priority. When they are empty, `lib/project-media.ts` supplies local screenshots from `public/images/projects/<id>/`. HireFlow uses this, with screenshots from [hireflow-frontend](https://github.com/akhoa6204/hireflow-frontend).
 
-Edit values under `/portfolio` in Firebase Console. The page uses `revalidate = 60`, so updates generally appear within about one minute without a new deployment.
-
-## Production
-
-Set `NEXT_PUBLIC_SITE_URL` to the deployed domain and add all Firebase variables to Vercel Project Settings → Environment Variables.
+## Scripts
 
 ```bash
-npm run build
-npm start
+npm run dev     # development server
+npm run build   # production build
+npm start       # serve the production build
+npm run lint    # ESLint
 ```
+
+## Deployment
+
+The site deploys on Vercel. Pushes to `main` go to production and pull requests get preview deployments. Add every variable from the table above in Vercel → Project Settings → Environment Variables.
