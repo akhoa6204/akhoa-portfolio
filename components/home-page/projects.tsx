@@ -8,6 +8,7 @@ import {
   StallSign,
   StallWindow,
 } from "@/components/ui/landmark";
+import { withLocalMedia } from "@/lib/project-media";
 import type { Project } from "@/types/portfolio";
 
 const sideTones = ["red", "blue"] as const;
@@ -15,7 +16,8 @@ const sideTones = ["red", "blue"] as const;
 function sortProjects(projects: Project[]) {
   return projects
     .filter((project) => project.visible !== false)
-    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    .map(withLocalMedia);
 }
 
 /** The front of Chợ Hàn: long concrete roof, hoa gió screens and the sign. */
