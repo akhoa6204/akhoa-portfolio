@@ -8,7 +8,7 @@ const navItems = [
   { label: "Contact", href: "/#contact" },
 ];
 
-export const resumeUrl = "/resume/Phan-Nguyen-Anh-Khoa-Resume.pdf";
+export const resumeUrl = "/resume/Phan-Nguyen-Anh-Khoa-CV.pdf";
 
 export function Header({ profile }: { profile: Profile }) {
   return (
