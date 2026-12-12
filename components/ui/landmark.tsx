@@ -56,6 +56,7 @@ export function StallWindow({
   alt,
   featured = false,
   priority = false,
+  fit = "cover",
   sizes,
   className = "aspect-16/10",
 }: {
@@ -63,6 +64,7 @@ export function StallWindow({
   alt: string;
   featured?: boolean;
   priority?: boolean;
+  fit?: "cover" | "contain";
   sizes: string;
   className?: string;
 }) {
@@ -81,7 +83,7 @@ export function StallWindow({
             fill
             priority={priority}
             sizes={sizes}
-            className="object-cover object-top"
+            className={fit === "contain" ? "object-contain" : "object-cover object-top"}
           />
         ) : (
           <div className="flex h-full items-center justify-center p-6 text-center font-display text-2xl font-black uppercase text-navy-600">

@@ -33,6 +33,7 @@ export type ProjectChallenge = {
 export type ProjectImage = {
   url: string;
   alt: string;
+  contain?: boolean;
 };
 
 export type Project = {

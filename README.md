@@ -14,8 +14,8 @@ Portfolio built with Next.js App Router, TypeScript, Tailwind CSS v4, Firebase A
 - `components/project-detail-page/*`: reusable sections for the project detail page, including breadcrumb, hero, gallery, overview, features, challenges, sidebar and JSON-LD.
 - `components/ui/*`: reusable interface components such as project cards, career rows, loaders, reveal animations and technology items.
 - `lib/firebase-admin.ts`: server-only Firebase Admin initialization.
-- `lib/portfolio-data.ts`: reads portfolio data and supports branch/item lookup for dynamic project pages, with local fallback data when Firebase is unavailable.
-- `firebase/portfolio.seed.json`: import-ready Firebase data containing profile, career, projects, project detail content, skills and technologies.
+- `lib/portfolio-data.ts`: reads portfolio data from Firebase Realtime Database and supports branch/item lookup for dynamic project pages.
+- `firebase/projects.import.json`: snapshot to import at `/portfolio/projects`. Importing replaces that node, so back it up and reconcile any newer edits first. Project image paths point to deployed files under `public/`.
 - `types/portfolio.ts`: shared TypeScript types for profile, career, project details, features, challenges, gallery images, skills and technologies.
 
 ## Why two icon libraries?
