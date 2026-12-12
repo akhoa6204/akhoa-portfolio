@@ -45,6 +45,7 @@ export function ProjectGallery({ title, imageUrl, gallery }: ProjectGalleryProps
                   <StallWindow
                     src={image.url}
                     alt={image.alt}
+                    fit={image.contain ? "contain" : "cover"}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                     className="aspect-[16/10]"
                   />

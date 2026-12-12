@@ -45,7 +45,7 @@ components/
 lib/
   firebase-admin.ts       Server-only Firebase Admin setup
   portfolio-data.ts       Reads /portfolio/* branches from Realtime Database
-  project-media.ts        Local screenshots used when a project has no images in Firebase
+  project-media.ts        Validates local image paths from Firebase
 public/
   illustrations/          Landmark SVGs (Dragon Bridge, Chợ Hàn, Ngũ Hành Sơn, Bà Nà, Mỹ Khê, …)
   images/                 Logo, favicon and project screenshots

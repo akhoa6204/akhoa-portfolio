@@ -11,6 +11,7 @@ const row = "flex flex-col gap-1.5 border-t border-navy-600 py-3.5";
 export function ProjectSidebar({ project }: ProjectSidebarProps) {
   const links = [
     project.demoUrl && { label: "Live website", href: project.demoUrl, primary: true },
+    project.prototypeUrl && { label: "UI prototype", href: project.prototypeUrl, primary: !project.demoUrl },
     project.videoUrl && { label: "Demo video", href: project.videoUrl, primary: false },
     project.githubUrl && { label: "Source code", href: project.githubUrl, primary: false },
   ].filter(Boolean) as { label: string; href: string; primary: boolean }[];

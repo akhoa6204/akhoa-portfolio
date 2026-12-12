@@ -39,7 +39,9 @@ export async function getBranchData<T>(path: PortfolioPath): Promise<T> {
 
   const value = snapshot.val();
 
-  return (Array.isArray(value) ? normalizeCollection(value) : value) as T;
+  return (path === "projects" || Array.isArray(value)
+    ? normalizeCollection(value)
+    : value) as T;
 }
 
 export async function getBranchItem<T extends Record<string, unknown>>(
