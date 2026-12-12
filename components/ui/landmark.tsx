@@ -21,7 +21,11 @@ export function RiverReflection({ className = "" }: { className?: string }) {
   );
 }
 
-/** Wooden shop sign above a stall. */
+/**
+ * Wooden shop sign above a stall. A brand logo, when given, hangs on the left
+ * as a round enamel emblem that overlaps the board, like the medallions on the
+ * shop fronts of Chợ Hàn; the name stays centred on the board.
+ */
 export function StallSign({
   children,
   logoUrl,
@@ -42,20 +46,23 @@ export function StallSign({
     md: "text-xl sm:text-[22px]",
     lg: "text-2xl sm:text-[26px]",
   };
-  const logoSizes = {
-    md: "size-10 sm:size-11",
-    lg: "size-11 sm:size-13",
-  };
+  const emblem = {
+    md: { box: "size-15", pad: "px-19", sizes: "60px" },
+    lg: { box: "size-16 sm:size-18", pad: "px-21 sm:px-23", sizes: "72px" },
+  }[size];
 
   return (
     <div
-      className={`flex items-center justify-center gap-3 px-4 py-2.5 text-center font-display font-black uppercase leading-none tracking-[0.03em] ${tones[tone]} ${sizes[size]}`}
+      className={`relative flex min-h-12 items-center justify-center py-2.5 text-center font-display font-black uppercase leading-none tracking-[0.03em] ${tones[tone]} ${sizes[size]} ${logoUrl ? emblem.pad : "px-4"}`}
     >
       {logoUrl ? (
         <span
-          className={`relative shrink-0 overflow-hidden rounded-md bg-white shadow-[0_0_0_2px_rgba(11,37,64,0.18)] ${logoSizes[size]}`}
+          aria-hidden="true"
+          className={`absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-wood p-[3px] shadow-[0_6px_14px_rgba(20,10,2,0.45)] ${emblem.box}`}
         >
-          <Image src={logoUrl} alt="" fill sizes="52px" className="object-contain p-1" />
+          <span className="relative block size-full overflow-hidden rounded-full bg-cream ring-2 ring-inset ring-gold/70">
+            <Image src={logoUrl} alt="" fill sizes={emblem.sizes} className="object-contain p-[15%]" />
+          </span>
         </span>
       ) : null}
       <span className="min-w-0">{children}</span>
