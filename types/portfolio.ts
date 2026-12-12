@@ -53,6 +53,7 @@ export type Project = {
   githubUrl?: string;
   demoUrl?: string;
   prototypeUrl?: string;
+  figmaUrl?: string;
   videoUrl?: string;
 
   tags: string[];
@@ -61,6 +62,7 @@ export type Project = {
   visible: boolean;
 
   imageUrl?: string;
+  logoUrl?: string;
   gallery?: ProjectImage[];
 };
 

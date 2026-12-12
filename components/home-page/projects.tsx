@@ -89,7 +89,7 @@ function Stall({
     <article className={`flex flex-col bg-wood ${className}`}>
       <Awning />
       <Link href={detailHref} className="mx-3.5 mt-2.5 block transition-opacity hover:opacity-90">
-        <StallSign tone={tone} size={featured ? "lg" : "md"}>
+        <StallSign logoUrl={project.logoUrl} tone={tone} size={featured ? "lg" : "md"}>
           <h3 className="m-0 font-[inherit] text-[length:inherit]">{project.title.split(" — ")[0]}</h3>
         </StallSign>
       </Link>

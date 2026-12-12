@@ -12,6 +12,7 @@ export function ProjectSidebar({ project }: ProjectSidebarProps) {
   const links = [
     project.demoUrl && { label: "Live website", href: project.demoUrl, primary: true },
     project.prototypeUrl && { label: "UI prototype", href: project.prototypeUrl, primary: !project.demoUrl },
+    project.figmaUrl && { label: "Figma design", href: project.figmaUrl, primary: !project.demoUrl && !project.prototypeUrl },
     project.videoUrl && { label: "Demo video", href: project.videoUrl, primary: false },
     project.githubUrl && { label: "Source code", href: project.githubUrl, primary: false },
   ].filter(Boolean) as { label: string; href: string; primary: boolean }[];
