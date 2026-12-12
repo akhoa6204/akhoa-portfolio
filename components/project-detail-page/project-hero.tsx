@@ -53,6 +53,11 @@ export function ProjectHero({ project, stallNumber }: ProjectHeroProps) {
                   Watch demo
                 </a>
               ) : null}
+              {project.figmaUrl ? (
+                <a href={project.figmaUrl} target="_blank" rel="noopener noreferrer" className={lineButton}>
+                  Figma design
+                </a>
+              ) : null}
               {project.githubUrl ? (
                 <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={lineButton}>
                   View source
@@ -64,7 +69,7 @@ export function ProjectHero({ project, stallNumber }: ProjectHeroProps) {
           <div className="flex flex-col bg-wood pb-5.5">
             <Awning />
             <div className="mx-4.5 mt-2.5">
-              <StallSign size="lg">
+              <StallSign size="lg" logoUrl={project.logoUrl}>
                 {shortTitle} · Gian số {String(stallNumber).padStart(2, "0")}
               </StallSign>
             </div>

@@ -24,10 +24,12 @@ export function RiverReflection({ className = "" }: { className?: string }) {
 /** Wooden shop sign above a stall. */
 export function StallSign({
   children,
+  logoUrl,
   tone = "gold",
   size = "md",
 }: {
   children: ReactNode;
+  logoUrl?: string;
   tone?: "gold" | "red" | "blue";
   size?: "md" | "lg";
 }) {
@@ -40,12 +42,23 @@ export function StallSign({
     md: "text-xl sm:text-[22px]",
     lg: "text-2xl sm:text-[26px]",
   };
+  const logoSizes = {
+    md: "size-10 sm:size-11",
+    lg: "size-11 sm:size-13",
+  };
 
   return (
     <div
-      className={`px-4 py-2.5 text-center font-display font-black uppercase leading-none tracking-[0.03em] ${tones[tone]} ${sizes[size]}`}
+      className={`flex items-center justify-center gap-3 px-4 py-2.5 text-center font-display font-black uppercase leading-none tracking-[0.03em] ${tones[tone]} ${sizes[size]}`}
     >
-      {children}
+      {logoUrl ? (
+        <span
+          className={`relative shrink-0 overflow-hidden rounded-md bg-white shadow-[0_0_0_2px_rgba(11,37,64,0.18)] ${logoSizes[size]}`}
+        >
+          <Image src={logoUrl} alt="" fill sizes="52px" className="object-contain p-1" />
+        </span>
+      ) : null}
+      <span className="min-w-0">{children}</span>
     </div>
   );
 }
