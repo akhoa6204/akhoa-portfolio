@@ -1,8 +1,8 @@
 import type { Project, ProjectImage } from "@/types/portfolio";
 
 /**
- * Screenshots kept in /public for projects whose Firebase record has no
- * imageUrl or gallery yet. Firebase values always win when they are set.
+ * Screenshots kept in /public for projects whose record has no local
+ * cover or gallery yet.
  * HireFlow images come from the docs/assets/screenshots folder of
  * github.com/akhoa6204/hireflow-frontend (fictional records).
  */
@@ -26,11 +26,15 @@ const localMedia: Record<string, { imageUrl: string; gallery: ProjectImage[] }> 
 
 export function withLocalMedia(project: Project): Project {
   const media = localMedia[project.id];
-  if (!media) return project;
+  const gallery = Object.values(project.gallery ?? {}).filter((image) => isLocalImage(image?.url));
 
   return {
     ...project,
-    imageUrl: project.imageUrl || media.imageUrl,
-    gallery: project.gallery && project.gallery.length > 0 ? project.gallery : media.gallery,
+    imageUrl: isLocalImage(project.imageUrl) ? project.imageUrl : media?.imageUrl,
+    gallery: gallery?.length ? gallery : media?.gallery,
   };
+}
+
+function isLocalImage(url?: string) {
+  return url?.startsWith("/") && !url.startsWith("//") && !url.includes("\\");
 }

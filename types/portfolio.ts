@@ -51,6 +51,7 @@ export type Project = {
 
   githubUrl?: string;
   demoUrl?: string;
+  prototypeUrl?: string;
   videoUrl?: string;
 
   tags: string[];

@@ -1,6 +1,8 @@
 import "server-only";
 
 import { getAdminDatabase } from "@/lib/firebase-admin";
+import pixelHouse from "@/data/pixel-house.json";
+import type { Project } from "@/types/portfolio";
 
 export const portfolioPaths = [
   "profile",
@@ -32,6 +34,27 @@ export async function getBranchData<T>(path: PortfolioPath): Promise<T> {
   }
 
   const snapshot = await database.ref(`portfolio/${path}`).get();
+
+  if (path === "projects") {
+    const projects = normalizeCollection<Project>(snapshot.val());
+    const index = projects.findIndex(
+      (project) =>
+        project.id === pixelHouse.id ||
+        project.title?.toLowerCase().includes("pixel house") ||
+        project.githubUrl?.replace(/\.git\/?$|\/$/g, "") === pixelHouse.githubUrl,
+    );
+    if (index < 0) return [...projects, pixelHouse] as T;
+
+    const existing = projects[index];
+    projects[index] = {
+      ...existing,
+      ...pixelHouse,
+      id: existing.id,
+      order: existing.order,
+      visible: existing.visible,
+    };
+    return projects as T;
+  }
 
   if (!snapshot.exists()) {
     throw new Error(`Firebase path /portfolio/${path} does not exist.`);

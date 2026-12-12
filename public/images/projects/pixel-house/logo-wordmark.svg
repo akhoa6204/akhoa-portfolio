@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <title>Pixel House</title>
+  <rect width="320" height="200" fill="#fff"/>
+  <g fill="#111" font-family="Inter, Arial, sans-serif" font-size="52" letter-spacing="-1.3">
+    <text x="33" y="116" font-weight="700">p</text>
+    <text x="63" y="116"><tspan font-weight="700">ıxel</tspan><tspan>house</tspan></text>
+  </g>
+  <rect x="67" y="77" width="6" height="6" fill="#B42318"/>
+</svg>
